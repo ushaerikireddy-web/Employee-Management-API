@@ -1,5 +1,9 @@
 from fastapi import FastAPI,HTTPException
+<<<<<<< HEAD
 from database import Base,engine,SessionLocal
+=======
+from database import Base,engine,sessionLocker
+>>>>>>> 9f5acdb76a832a24c66405dbc3bec80543591e5c
 import models
 import schemas
 
@@ -11,7 +15,11 @@ Base.metadata.create_all(bind=engine)
 # GET all employees
 @app.get("/employees")
 def get_all_employees():
+<<<<<<< HEAD
     db=SessionLocal()
+=======
+    db=sessionLocker()
+>>>>>>> 9f5acdb76a832a24c66405dbc3bec80543591e5c
     employees=db.query(models.Employees).all()
     db.close()
     return employees
@@ -20,7 +28,11 @@ def get_all_employees():
 # GET employee by ID
 @app.get("/employee/{emp_id}")
 def get_employee(emp_id:int):
+<<<<<<< HEAD
     db=SessionLocal()
+=======
+    db=sessionLocker()
+>>>>>>> 9f5acdb76a832a24c66405dbc3bec80543591e5c
     employee=db.query(models.Employees).filter(models.Employees.id==emp_id).first()
     db.close()
     if employee is None:
@@ -38,7 +50,11 @@ def get_employee(emp_id:int):
 # POST - Add employee
 @app.post("/employee")
 def create_employee(emp_data:schemas.Employee):
+<<<<<<< HEAD
     db=SessionLocal()
+=======
+    db=sessionLocker()
+>>>>>>> 9f5acdb76a832a24c66405dbc3bec80543591e5c
     # Check whether email belongs to another employee
     existing=db.query(models.Employees).filter(models.Employees.email==emp_data.email).first()
     if existing:
@@ -71,7 +87,11 @@ def create_employee(emp_data:schemas.Employee):
 # PUT - Update employee
 @app.put("/employee/{emp_id}")
 def update_employee(emp_id:int,emp_data:schemas.Employee):
+<<<<<<< HEAD
     db=SessionLocal()
+=======
+    db=sessionLocker()
+>>>>>>> 9f5acdb76a832a24c66405dbc3bec80543591e5c
     employee=db.query(models.Employees).filter(models.Employees.id==emp_id).first()
     if employee is None:
         db.close()
@@ -105,7 +125,11 @@ def update_employee(emp_id:int,emp_data:schemas.Employee):
 # DELETE - Delete employee
 @app.delete("/employee/{emp_id}")
 def remove_emp(emp_id:int):
+<<<<<<< HEAD
     db=SessionLocal()
+=======
+    db=sessionLocker()
+>>>>>>> 9f5acdb76a832a24c66405dbc3bec80543591e5c
     employee=db.query(models.Employees).filter(models.Employees.id==emp_id).first()
     if employee is None:
         db.close()
